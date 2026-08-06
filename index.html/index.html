@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Assistant Services | Mary Jane Gimpao</title>
+  
+  <!-- Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- 1. GLOBAL RESET --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      .hero-section {
+      width: 100%;
+      min-height: 100vh; 
+      font-weight: bolder;/* Spans 100% of screen height */
+      
+      /* Pure background image - NO linear gradient */
+      background-image: url('V.A_BG.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 8%;
+    }
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* --- 2. HERO SECTION CONTAINER --- */
+    .hero-section {
+      width: 100%;
+      min-height: 100vh;
+      background-image: url('C:\Users\Administrator\Desktop\webj\V.A_BG.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 8%;
+    }
+
+    /* --- 3. NAVIGATION BAR --- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #e20da2;
+      text-decoration: solid;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: #e7cae1;
+      font-size: 1.2rem;
+      display: block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: #e20da2;
+      text-decoration: none;
+      font-weight: 900;
+      transition: all 0.3s ease;
+      background-color: #0c0109;
+      border-radius: 6px;
+      padding: 10px 22px;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: #f5ebeb;
+      background-color: #310427;
+    }
+
+    .nav-btn {
+      background-color: #00040a !important;
+      color: #e20da2 !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 900 !important;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active-link {
+      background-color: #eedae7 !important;
+      color: #0c0109 !important;
+    }
+
+    /* Profile Image Container */
+    .profile-img-container {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #e20da2;
+    }
+
+    .profile-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+
+    /* --- 4. GLASS CONTENT CARD --- */
+    .hero-content {
+      max-width: 1100px;
+      width: 100%;
+      margin: 15px 0;
+      padding: 40px;
+      background: rgba(110, 219, 247, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      color: #0f172a;
+    }
+
+    /* Tab Panels Switcher */
+    .tab-panel {
+      display: none; /* Hide all by default */
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .tab-panel.active-panel {
+      display: block; /* Display active panel */
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #f0175f;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    h1, h2 {
+      color: #0f172a;
+      margin-bottom: 15px;
+    }
+
+    h1 span, h2 span {
+      color: #e20da2;
+    }
+
+    p {
+      color: #334155;
+      margin-bottom: 20px;
+    }
+
+    /* --- 5. SAMPLE SERVICES GRID --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid #e20da2;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: #475569;
+    }
+
+    /* --- 6. SAMPLE CONTACT FORM & DETAILS --- */
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-info p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    /* --- 7. BUTTONS --- */
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: #c7025e;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #a10345;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* --- 8. FOOTER --- */
+    .footer-bar {
+      padding: 20px 0;
+      font-size: 0.875rem;
+      color: #e20da2;
+      font-weight: 500;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content { padding: 25px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero-section">
+    
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo" onclick="switchTab('home')">
+        MARY JANE GIMPAO
+        <span><u>Your Virtual Assistant</u></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a id="nav-home" class="active-link" onclick="switchTab('home')">Home</a></li>
+        <li><a id="nav-services" onclick="switchTab('services')">Services</a></li>
+        <li><a id="nav-about" onclick="switchTab('about')">About</a></li>
+        <li><a id="nav-contacts" class="nav-btn" onclick="switchTab('contacts')">Contacts</a></li>
+        <li>
+          <div class="profile-img-container">
+            <img src="me.png" alt="Mary Jane Gimpao">
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Dynamic Content Display Card -->
+    <div class="hero-content">
+
+      <!-- 1. HOME TAB -->
+      <div id="tab-home" class="tab-panel active-panel">
+        <span class="badge">Your Virtual Assistant</span>
+        <h1>"Work Smarter, <span>Not Harder."</span></h1>
+        <p>
+          I am here to take the weight of daily chores off your shoulders. 
+          I organize your inbox, manage your calendar, and finish the small tasks that slow you down. 
+          Work directly with me to save hours every day and focus on growing your business.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="switchTab('contacts')">Get in Touch With Me</button>
+          <button class="btn btn-secondary" onclick="switchTab('services')">View Services</button>
+        </div>
+      </div>
+
+      <!-- 2. SERVICES TAB -->
+      <div id="tab-services" class="tab-panel">
+        <span class="badge">What I Do</span>
+        <h2>My Sample <span>VA Services</span></h2>
+        <p>Here are the primary tasks I handle to streamline your everyday operations:</p>
+        
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>📥 Email & Inbox Clean-up</h3>
+            <p>Sorting, prioritizing urgent emails, unsubscribe handling, and draft replies.</p>
+          </div>
+          <div class="service-card">
+            <h3>📅 Calendar & Scheduling</h3>
+            <p>Managing appointments, setting up Zoom calls, and sending event reminders.</p>
+          </div>
+          <div class="service-card">
+            <h3>📊 Data Entry & Research</h3>
+            <p>Organizing spreadsheets, web research, and database maintenance.</p>
+          </div>
+          <div class="service-card">
+            <h3>📱 Social Media Support</h3>
+            <p>Handling social media platforms,Scheduling posts, responding to simple comments,basic website, and basic Canva graphics.</p>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="switchTab('contacts')">Hire Me Today</button>
+        </div>
+      </div>
+
+      <!-- 3. ABOUT TAB -->
+      <div id="tab-about" class="tab-panel">
+        <span class="badge">Get to Know Me</span>
+        <h2>About <span>Mary Jane Gimpao</span></h2>
+        <p>
+          Hi! I am a reliable and organized Virtual Assistant dedicated to helping entrepreneurs, 
+          freelancers, and small business owners streamline their daily operations.
+        </p>
+        <p>
+          <strong>Tools I Excel In:</strong> Google Workspace (Gmail, Docs, Sheets,PPT,PDF,Drive), Zoom, and Canva.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-secondary" onclick="switchTab('services')">Check My Services</button>
+        </div>
+      </div>
+
+      <!-- 4. CONTACTS TAB -->
+      <div id="tab-contacts" class="tab-panel">
+        <span class="badge">Get In Touch</span>
+        <h2>Contact <span>Information</span></h2>
+        
+        <div class="contact-container">
+          <div class="contact-info">
+            <p><strong>📧 Email:</strong> maryjanegroyongimpaoagmail.com</p>
+            <p><strong>📱 Phone:</strong> +639660420100</p>
+            <p><strong>📍 Location:</strong> Available Worldwide (Remote)</p>
+            <p><strong>⏰ Business Hours:</strong> Mon - sat (8:00 AM - 10:00 PM)</p>
+          </div>
+
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="3" placeholder="How can I assist you?" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Footer Bar -->
+    <footer class="footer-bar">
+      <p>&copy; 2026 Mary Jane Gimpao. All rights reserved.</p>
+    </footer>
+
+  </section>
+
+  <!-- JavaScript Tab Switching Logic -->
+  <script>
+    function switchTab(tabName) {
+      // 1. Hide all panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active-panel'));
+
+      // 2. Remove active state from all nav links
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => link.classList.remove('active-link'));
+
+      // 3. Show clicked panel
+      const targetPanel = document.getElementById('tab-' + tabName);
+      if (targetPanel) {
+        targetPanel.classList.add('active-panel');
+      }
+
+      // 4. Highlight current button
+      const targetNav = document.getElementById('nav-' + tabName);
+      if (targetNav) {
+        targetNav.classList.add('active-link');
+      }
+    }
+  </script>
+
+</body>
+</html>
